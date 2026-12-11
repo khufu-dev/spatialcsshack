@@ -9,7 +9,7 @@ A Spatial CSS Hackathon application for Pico OS 6.
 npx http-server .  -c-1
 ```
 
-Open [http://localhost:8080](http://localhost:8080) on local machine or [http://10.0.2.2:8080/](http://10.0.2.2:8080/) on PICO Browser
+Open [http://localhost:8080](http://localhost:8080) on local machine or [http://10.0.2.2:8080/](http://10.0.2.2:8080/) on PICO Browser in the Swan emulator
 
 ## Coding Guidelines
 
@@ -23,6 +23,7 @@ Use modern web standards and prefer the simplest native solution: HTML for struc
 ### CSS
 
 - Use modern CSS where it simplifies the code. Keep selectors simple and add classes only where they help.
+- Keep styling simple. Reuse the existing palette and typography, default to system fonts, and skip decorative effects unless they serve a clear purpose.
 - Prefer CSS transitions and animations over JavaScript.
 
 ### JavaScript
