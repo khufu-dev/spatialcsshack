@@ -32,6 +32,32 @@ For alternate formats, replace only the `<model>` block with the following. Omit
 
 To raise the model, add `position: relative` and a positive `inset-back`, such as `24px`. Use `transform` with `translate()`, `rotate()`, `scale()`, or their axis-specific and 3D forms for static placement, orientation, or scale.
 
+## Move a native model in space
+
+```html
+<div class="scene">
+  <model src="./models/saturn.glb" aria-label="Saturn"></model>
+</div>
+```
+
+```css
+.scene { display: grid; place-items: center; spatial: page; }
+.scene > model {
+  spatial: page;
+  position: relative;
+  width: 96px;
+  height: 96px;
+  inset-back: 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene > model { animation: approach 3s ease-in-out infinite alternate; }
+}
+@keyframes approach {
+  from { transform: translateX(-40px); inset-back: 12px; }
+  to   { transform: translateX(40px);  inset-back: 72px; }
+}
+```
+
 ## Inspect the loaded resource
 
 Run this in a module after the markup is present. The model can render without the script.
