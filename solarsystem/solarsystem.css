@@ -1,1 +1,237 @@
-@import url("/style.css");
+@import url("../style.css");
+
+@property --mean-anomaly {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+html {
+  color-scheme: dark;
+  background: #080e19;
+  color: #f3f6fc;
+  --muted: #d2dbe9;
+  --rule: #9db1d16b;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100vh;
+  background: linear-gradient(#080e19c2 12%, #080e199e 43%, #080e19e0 75%, #080e19ed),
+    url("./galaxy.jpg") center / cover no-repeat;
+}
+
+main {
+  max-inline-size: 64rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 1.5rem);
+}
+
+header {
+  margin-block-end: 1rem;
+}
+
+a {
+  color: #bedbff;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+h1 {
+  margin: 0.75rem 0 0;
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+
+figure {
+  margin: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.controls :is(button, select) {
+  min-block-size: 2.5rem;
+  padding-inline: 0.6rem;
+  border: 1px solid #8799b7;
+  border-radius: 0.375rem;
+  background: #142136;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.controls button {
+  min-inline-size: 5rem;
+}
+
+.orbit-scene {
+  spatial: page;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 1.9;
+  min-height: 19rem;
+}
+
+.sun, .orbiter {
+  spatial: page;
+  grid-area: 1 / 1;
+  position: relative;
+  display: block;
+  width: clamp(var(--min-size), var(--size), var(--max-size));
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.sun {
+  --min-size: 2rem;
+  --size: 8%;
+  --max-size: 5rem;
+  inset-back: 24cqw;
+}
+
+.orbiter {
+  --mean-anomaly: var(--phase);
+  /* Second-order solution to Kepler's equation. Project the minor axis into page Y and outward Z. */
+  --angle: calc(var(--mean-anomaly) + 1rad * (var(--ecc) * sin(var(--mean-anomaly)) +
+    0.5 * var(--ecc) * var(--ecc) * sin(2 * var(--mean-anomaly))));
+  --along: calc(var(--radius) * sqrt(1 - var(--ecc) * var(--ecc)) * sin(var(--angle)));
+  /* Lift the common focus so even the far side stays above the page. */
+  inset-back: calc(24cqw + 0.5 * var(--along));
+  transform: translate3d(calc(var(--radius) * (cos(var(--angle)) - var(--ecc))),
+    calc(-0.45 * var(--along)), 0px);
+  animation: revolve calc(9s * var(--years)) linear infinite;
+}
+
+@keyframes revolve {
+  from { --mean-anomaly: var(--phase); }
+  to { --mean-anomaly: calc(var(--phase) + 1turn); }
+}
+
+.orbit-scene[data-motion="paused"] .orbiter {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-scene:not([data-motion="running"]) .orbiter {
+    animation-play-state: paused;
+  }
+}
+
+.mercury {
+  --radius: 10.5cqw; --ecc: 0.206; --phase: 131deg; --years: 0.2408467;
+  --min-size: 0.8rem; --size: 2.1%; --max-size: 1.55rem; --color: #adaaa6;
+}
+
+.venus {
+  --radius: 14.5cqw; --ecc: 0.007; --phase: 223deg; --years: 0.61519726;
+  --min-size: 1.05rem; --size: 3%; --max-size: 2.15rem; --color: #d7ac74;
+}
+
+.earth {
+  --radius: 20.5cqw; --ecc: 0.017; --phase: 19deg; --years: 1.0000174;
+  --min-size: 1.2rem; --size: 3.3%; --max-size: 2.5rem; --color: #599ccd;
+}
+
+.mars {
+  --radius: 26.7cqw; --ecc: 0.094; --phase: 310deg; --years: 1.8808476;
+  --min-size: 0.95rem; --size: 2.5%; --max-size: 1.8rem; --color: #cd7956;
+}
+
+.jupiter {
+  --radius: 32.5cqw; --ecc: 0.049; --phase: 154deg; --years: 11.862615;
+  --min-size: 2rem; --size: 6.4%; --max-size: 4.6rem; --color: #d9b08f;
+}
+
+.saturn {
+  --radius: 37.5cqw; --ecc: 0.052; --phase: 26deg; --years: 29.447498;
+  --min-size: 2.75rem; --size: 8.6%; --max-size: 6.25rem; --color: #dec495;
+}
+
+.uranus {
+  --radius: 42.4cqw; --ecc: 0.047; --phase: 263deg; --years: 84.016846;
+  --min-size: 1.35rem; --size: 4.1%; --max-size: 2.95rem; --color: #9ad5da;
+}
+
+.neptune {
+  --radius: 45.5cqw; --ecc: 0.01; --phase: 196deg; --years: 164.79132;
+  --min-size: 1.3rem; --size: 4%; --max-size: 2.85rem; --color: #779fe3;
+}
+
+figcaption {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+figcaption p {
+  margin: 0;
+}
+
+section {
+  margin-block-start: 1.5rem;
+}
+
+.key {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem 1rem;
+  padding: 0;
+  margin-block: 0.75rem 0;
+  list-style: none;
+}
+
+.key li {
+  border-block-start: 1px solid var(--rule);
+  padding-block: 0.5rem;
+}
+
+.key strong {
+  display: block;
+}
+
+.key strong::before {
+  display: inline-block;
+  width: 0.55em;
+  aspect-ratio: 1;
+  margin-inline-end: 0.6em;
+  border-radius: 50%;
+  background: var(--color);
+  vertical-align: 0.08em;
+  content: "";
+}
+
+footer {
+  margin-block-start: 1.25rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 27rem) {
+  .key {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

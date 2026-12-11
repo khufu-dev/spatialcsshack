@@ -1,14 +1,74 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="stylesheet" type="text/css" href="./solarsystem.css" />
-  <title>Solar System</title>
+  <link rel="stylesheet" href="./solarsystem.css">
+  <script type="module" src="./solarsystem.js"></script>
+  <title>Solar System · Cabinet of Curiosities</title>
 </head>
 <body>
-Solar system
+  <main>
+    <header>
+      <a href="../index.html">← Cabinet of Curiosities</a>
+      <h1>Solar System</h1>
+    </header>
+
+    <figure aria-labelledby="planet-orbits">
+      <div class="toolbar">
+        <h2 class="eyebrow" id="planet-orbits">Planet orbits</h2>
+        <div class="controls" hidden>
+          <button type="button">Pause</button>
+          <label>Speed
+            <select>
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="5">5×</option>
+              <option value="20">20×</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="orbit-scene">
+        <model class="sun" src="./models/sun-spatial.glb" aria-label="Sun"></model>
+        <model class="orbiter mercury" src="./models/mercury.glb" aria-label="Mercury"></model>
+        <model class="orbiter venus" src="./models/venus.glb" aria-label="Venus"></model>
+        <model class="orbiter earth" src="./models/earth.glb" aria-label="Earth"></model>
+        <model class="orbiter mars" src="./models/mars.glb" aria-label="Mars"></model>
+        <model class="orbiter jupiter" src="./models/jupiter.glb" aria-label="Jupiter"></model>
+        <model class="orbiter saturn" src="./models/saturn.glb" aria-label="Saturn"></model>
+        <model class="orbiter uranus" src="./models/uranus.glb" aria-label="Uranus"></model>
+        <model class="orbiter neptune" src="./models/neptune.glb" aria-label="Neptune"></model>
+      </div>
+
+      <figcaption>
+        <p>Orbital periods and eccentricities follow NASA data. Sizes and distances are compressed, and starting positions are illustrative.</p>
+      </figcaption>
+    </figure>
+
+    <section aria-labelledby="planet-key">
+      <h2 class="eyebrow" id="planet-key">Planet key <span aria-hidden="true">/</span> One orbit</h2>
+      <ol class="key">
+        <li class="mercury"><strong>Mercury</strong> 88 days</li>
+        <li class="venus"><strong>Venus</strong> 225 days</li>
+        <li class="earth"><strong>Earth</strong> 1 year</li>
+        <li class="mars"><strong>Mars</strong> 1.9 years</li>
+        <li class="jupiter"><strong>Jupiter</strong> 11.9 years</li>
+        <li class="saturn"><strong>Saturn</strong> 29.4 years</li>
+        <li class="uranus"><strong>Uranus</strong> 84 years</li>
+        <li class="neptune"><strong>Neptune</strong> 164.8 years</li>
+      </ol>
+    </section>
+
+    <footer>
+      Models: <a href="https://science.nasa.gov/3d-resources/">NASA Science / VTAD</a>
+      <span aria-hidden="true">·</span>
+      Data: <a href="https://ssd.jpl.nasa.gov/planets/phys_par.html">NASA JPL</a>
+      and the <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">NASA Planetary Fact Sheet</a>
+      <span aria-hidden="true">·</span>
+      Milky Way: <a href="https://www.eso.org/public/images/eso0932a/">ESO/S. Brunier</a>
+    </footer>
+  </main>
 </body>
 </html>
