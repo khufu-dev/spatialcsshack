@@ -33,9 +33,18 @@ main {
   background: ButtonFace;
 }
 
-.exhibits button[aria-pressed="true"] .card-face {
+.exhibits button:has(+ :popover-open) .card-face {
   inset-back: 100px;
   outline: 2px solid ButtonText;
+}
+
+.exhibits [popover] {
+  /* The popover tracks selection; the card stays in the page. */
+  inline-size: 0;
+  block-size: 0;
+  padding: 0;
+  border: 0;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {

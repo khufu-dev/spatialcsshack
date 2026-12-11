@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="./index.css">
-  <script type="module" src="./index.js"></script>
   <title>Cabinet of Curiosities · Spatial CSS Hackathon</title>
 </head>
 <body>
@@ -15,24 +14,27 @@
     </header>
 
     <section class="exhibits" aria-label="Exhibits">
-      <button type="button" aria-pressed="false">
+      <button type="button" popovertarget="solar-lift" popovertargetaction="show">
         <span class="card-face">
           <img src="./assets/solar-system.jpg" alt="" width="1120" height="840">
           <span>Solar System</span>
         </span>
       </button>
-      <button type="button" aria-pressed="false">
+      <div id="solar-lift" popover="auto" aria-hidden="true"></div>
+      <button type="button" popovertarget="chess-lift" popovertargetaction="show">
         <span class="card-face">
           <img src="./assets/chessboard.jpg" alt="" width="1120" height="840">
           <span>Chessboard</span>
         </span>
       </button>
-      <button type="button" aria-pressed="false">
+      <div id="chess-lift" popover="auto" aria-hidden="true"></div>
+      <button type="button" popovertarget="teapot-lift" popovertargetaction="show">
         <span class="card-face">
           <img src="./assets/teapot.jpg" alt="" width="1120" height="840">
           <span>Teapot</span>
         </span>
       </button>
+      <div id="teapot-lift" popover="auto" aria-hidden="true"></div>
     </section>
     <p><a href="./solarsystem/solarsystem.html">Explore the Solar System</a></p>
   </main>
