@@ -3,15 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="stylesheet" type="text/css" href="./index.css" />
-  <title>Spatial CSS Hackathon</title>
+  <link rel="stylesheet" href="./index.css">
+  <script type="module" src="./index.js"></script>
+  <title>Cabinet of Curiosities · Spatial CSS Hackathon</title>
 </head>
 <body>
-  <nav aria-label="Main navigation">
-    <a href="./solarsystem/solarsystem.html">Solar System</a>
-  </nav>
-More content fsd
+  <main>
+    <header>
+      <h1>Cabinet of Curiosities</h1>
+      <p>Select a card to lift it.</p>
+    </header>
+
+    <section class="exhibits" aria-label="Exhibits">
+      <button type="button" aria-pressed="false">
+        <span class="card-face">
+          <img src="./assets/solar-system.jpg" alt="" width="1120" height="840">
+          <span>Solar System</span>
+        </span>
+      </button>
+      <button type="button" aria-pressed="false">
+        <span class="card-face">
+          <img src="./assets/chessboard.jpg" alt="" width="1120" height="840">
+          <span>Chessboard</span>
+        </span>
+      </button>
+      <button type="button" aria-pressed="false">
+        <span class="card-face">
+          <img src="./assets/teapot.jpg" alt="" width="1120" height="840">
+          <span>Teapot</span>
+        </span>
+      </button>
+    </section>
+    <p><a href="./solarsystem/solarsystem.html">Explore the Solar System</a></p>
+  </main>
 </body>
 </html>
