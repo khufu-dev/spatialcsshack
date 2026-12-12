@@ -10,33 +10,23 @@
   <main>
     <header>
       <h1>Cabinet of Curiosities</h1>
-      <p>Select a card to lift it.</p>
+      <label class="pause-cycle"><input type="checkbox"> Pause animation</label>
     </header>
 
     <section class="exhibits" aria-label="Exhibits">
-      <button type="button" popovertarget="solar-lift" popovertargetaction="show">
-        <span class="card-face">
-          <img src="./assets/solar-system.jpg" alt="" width="1120" height="840">
-          <span>Solar System</span>
-        </span>
-      </button>
-      <div id="solar-lift" popover="auto" aria-hidden="true"></div>
-      <button type="button" popovertarget="chess-lift" popovertargetaction="show">
-        <span class="card-face">
-          <img src="./assets/chessboard.jpg" alt="" width="1120" height="840">
-          <span>Chessboard</span>
-        </span>
-      </button>
-      <div id="chess-lift" popover="auto" aria-hidden="true"></div>
-      <button type="button" popovertarget="teapot-lift" popovertargetaction="show">
-        <span class="card-face">
-          <img src="./assets/teapot.jpg" alt="" width="1120" height="840">
-          <span>Teapot</span>
-        </span>
-      </button>
-      <div id="teapot-lift" popover="auto" aria-hidden="true"></div>
+      <a class="card" href="./solarsystem/solarsystem.html">
+        <img src="./assets/solar-system.jpg" alt="" width="1120" height="840">
+        <span>Solar System</span>
+      </a>
+      <div class="card">
+        <img src="./assets/chessboard.jpg" alt="" width="1120" height="840">
+        <span>Chessboard</span>
+      </div>
+      <div class="card">
+        <img src="./assets/teapot.jpg" alt="" width="1120" height="840">
+        <span>Teapot</span>
+      </div>
     </section>
-    <p><a href="./solarsystem/solarsystem.html">Explore the Solar System</a></p>
   </main>
 </body>
 </html>

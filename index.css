@@ -10,46 +10,59 @@ main {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   gap: 1rem;
-  spatial: page;
 }
 
-.exhibits button {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: ButtonText;
-  font: inherit;
-  cursor: pointer;
-}
-
-.card-face {
-  /* Keep the button's click target on the page plane. */
+.card {
   position: relative;
-  inset-back: 0;
-  display: block;
-  pointer-events: none;
   border: 1px solid GrayText;
   border-radius: 0.375rem;
   background: ButtonFace;
+  color: ButtonText;
+  text-align: center;
 }
 
-.exhibits button:has(+ :popover-open) .card-face {
-  inset-back: 100px;
-  outline: 2px solid ButtonText;
+.pause-cycle {
+  display: none;
 }
 
-.exhibits [popover] {
-  /* The popover tracks selection; the card stays in the page. */
-  inline-size: 0;
-  block-size: 0;
-  padding: 0;
-  border: 0;
-  pointer-events: none;
+@supports (inset-back: 1px) {
+  @media (prefers-reduced-motion: no-preference) {
+    .exhibits {
+      spatial: page;
+    }
+
+    .pause-cycle {
+      display: inline-block;
+      margin-block-end: 1rem;
+    }
+
+    .card {
+      animation: lift-cycle 9s ease-in-out infinite backwards;
+    }
+
+    .card:nth-child(2) {
+      animation-delay: 3s;
+    }
+
+    .card:nth-child(3) {
+      animation-delay: 6s;
+    }
+
+    main:has(.pause-cycle input:checked) .card {
+      animation-play-state: paused;
+    }
+  }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .card-face {
-    transition: inset-back 240ms ease-out;
+@keyframes lift-cycle {
+  0%, 38.333333%, 100% {
+    /* A small offset keeps the resting card hittable in PICO Browser. */
+    inset-back: 0.1px;
+  }
+
+  /* Every 3 seconds the next card starts rising as this one lowers. */
+  5%, 33.333333% {
+    inset-back: 100px;
   }
 }
 
@@ -60,7 +73,7 @@ main {
   border-radius: 0.3125rem 0.3125rem 0 0;
 }
 
-.card-face > span {
+.card > span {
   display: block;
   padding: 0.65rem;
 }
