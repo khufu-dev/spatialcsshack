@@ -73,6 +73,12 @@ main {
   border-radius: 0.3125rem 0.3125rem 0 0;
 }
 
+.jungle-card img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #e8e6d1;
+}
+
 .card > span {
   display: block;
   padding: 0.65rem;

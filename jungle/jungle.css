@@ -1,0 +1,114 @@
+@import url("../style.css");
+
+body {
+  margin: 0;
+}
+
+.scene-frame {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  block-size: 100dvh;
+  spatial: page;
+}
+
+.gallery-link {
+  grid-area: 1 / 1;
+  align-self: start;
+  justify-self: start;
+  position: relative;
+  z-index: 1;
+  inset-back: 1px;
+  margin: 1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  background: Canvas;
+}
+
+.jungle-scene {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  background: #e8e6d1;
+  pointer-events: none;
+}
+
+.plane {
+  grid-area: 1 / 1;
+  position: relative;
+  min-inline-size: 0;
+  min-block-size: 0;
+  inset-back: var(--depth);
+}
+
+.plane svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+}
+
+.mountains {
+  --depth: 1px;
+}
+
+.forest {
+  --depth: 16px;
+}
+
+.monkeys {
+  --depth: 31px;
+}
+
+.birds {
+  --depth: 46px;
+}
+
+.banana-trees {
+  --depth: 61px;
+}
+
+.house {
+  --depth: 76px;
+}
+
+@supports (animation-timeline: scroll(root block)) {
+  @media (prefers-reduced-motion: no-preference) {
+    main {
+      min-block-size: 200dvh;
+    }
+
+    .scene-frame {
+      position: sticky;
+      inset-block-start: 0;
+    }
+
+    .flock {
+      transform-box: view-box;
+      animation: cross-sky auto linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    @supports (inset-back: 1px) {
+      .plane {
+        animation: lift auto linear both;
+        animation-timeline: scroll(root block);
+      }
+    }
+  }
+}
+
+@keyframes cross-sky {
+  from {
+    transform: translate(-54%, 2%);
+  }
+
+  to {
+    transform: translate(20%, -2%);
+  }
+}
+
+@keyframes lift {
+  to {
+    inset-back: calc(6px + 1.7 * var(--depth));
+  }
+}
