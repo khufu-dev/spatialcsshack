@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chessboard · Cabinet of Curiosities</title>
+  <link rel="stylesheet" href="./chess.css">
+  <script type="module" src="./chess.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="../index.html">← Cabinet of Curiosities</a>
+      <h1>Chessboard</h1>
+    </header>
+
+    <div class="chess-layout">
+      <figure>
+        <div id="scene" aria-hidden="true">
+          <p id="preview-message">Loading the 3D board…</p>
+        </div>
+        <figcaption>3D view · Use the 2D board to make moves.</figcaption>
+      </figure>
+
+      <section aria-labelledby="play-heading">
+        <div class="play-heading">
+          <div>
+            <h2 id="play-heading">Play chess</h2>
+            <p id="status" role="status" aria-atomic="true">White to move.</p>
+          </div>
+          <div class="actions">
+            <button id="undo" type="button" disabled>Undo move</button>
+            <button id="reset" type="button">New game</button>
+          </div>
+        </div>
+        <p id="instructions">Choose a piece, then a highlighted square. Use arrow keys to move between squares.</p>
+        <div id="board" role="grid" aria-label="Chessboard" aria-describedby="instructions"></div>
+        <aside aria-labelledby="moves-heading">
+          <h3 id="moves-heading">Moves</h3>
+          <p id="no-moves">No moves yet.</p>
+          <ol id="moves"></ol>
+        </aside>
+        <noscript><p>Enable JavaScript to play chess.</p></noscript>
+      </section>
+    </div>
+
+    <footer>3D models: <a href="https://polyhaven.com/a/chess_set">Chess Set by Riley Queen</a> (CC0).</footer>
+  </main>
+
+  <dialog id="promotion" aria-labelledby="promotion-heading">
+    <form method="dialog">
+      <h2 id="promotion-heading">Promote pawn</h2>
+      <div class="actions">
+        <button value="q" autofocus>Queen</button>
+        <button value="r">Rook</button>
+        <button value="b">Bishop</button>
+        <button value="n">Knight</button>
+        <button value="">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
