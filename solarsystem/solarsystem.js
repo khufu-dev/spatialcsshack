@@ -2,7 +2,6 @@ const scene = document.querySelector(".orbit-scene");
 const controls = document.querySelector(".controls");
 const pause = controls.querySelector("button");
 const speed = controls.querySelector("select");
-await showModels();
 const orbits = [...scene.querySelectorAll(".orbiter")]
   .flatMap(orbiter => orbiter.getAnimations?.() ?? [])
   .filter(animation => animation.animationName === "revolve");
@@ -27,23 +26,6 @@ if (orbits.length) {
   controls.hidden = false;
 }
 
-async function showModels() {
-  const models = [...scene.querySelectorAll("model")];
-  if (typeof HTMLModelElement === "function") return;
-
-  try {
-    await import("./vendor/model-viewer.min.js");
-  } catch {
-    return;
-  }
-
-  for (const model of models) {
-    const viewer = document.createElement("model-viewer");
-    viewer.className = model.className;
-    viewer.alt = model.getAttribute("aria-label");
-    viewer.setAttribute("interaction-prompt", "none");
-    viewer.setAttribute("loading", "eager");
-    viewer.src = model.getAttribute("src");
-    model.replaceWith(viewer);
-  }
+if (!("HTMLModelElement" in window)) {
+  await import("../scripts/model-element-polyfill.js");
 }
