@@ -8,7 +8,6 @@ body {
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   block-size: 100dvh;
-  spatial: page;
 }
 
 .gallery-link {
@@ -17,7 +16,6 @@ body {
   justify-self: start;
   position: relative;
   z-index: 1;
-  inset-back: 1px;
   margin: 1rem;
   padding: 0.5rem 0.75rem;
   border-radius: 0.375rem;
@@ -30,6 +28,7 @@ body {
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   background: #e8e6d1;
   pointer-events: none;
+  spatial: page;
 }
 
 .plane {
@@ -49,32 +48,76 @@ body {
 
 .mountains {
   --depth: 1px;
+  --near-depth: 60px;
 }
 
 .forest {
   --depth: 16px;
+  --near-depth: 260px;
+}
+
+.forest,
+.monkeys {
+  --pass-end: 88%;
+  --exit-y: 10%;
+  --exit-scale: 1.07;
 }
 
 .monkeys {
-  --depth: 31px;
+  --depth: 24px;
+  --near-depth: 274px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .birds {
   --depth: 46px;
+  --near-depth: 80px;
 }
 
 .banana-trees {
   --depth: 61px;
+  --near-depth: 340px;
+  --pass-end: 65%;
+  --exit-y: 12%;
+  --exit-scale: 1.10;
 }
 
 .house {
   --depth: 76px;
+  --near-depth: 420px;
+  --pass-end: 45%;
+  --exit-x: 12%;
+  --exit-y: 13%;
+  --exit-scale: 1.12;
 }
 
-@supports (animation-timeline: scroll(root block)) {
+.monkey-left {
+  --jump-start: 12%;
+  --jump-end: 26%;
+  --jump: path("M 0 0 Q 60 -134 126 90");
+}
+
+.monkey-center {
+  --jump-start: 30%;
+  --jump-end: 46%;
+  --jump: path("M 0 0 Q 114 -183 232 -40");
+}
+
+.monkey-right {
+  --jump-start: 50%;
+  --jump-end: 65%;
+  --jump: path("M 0 0 Q -115 -127 -229 54");
+}
+
+@supports (animation-timeline: scroll(root block)) and (animation-range: 0% 50%) {
   @media (prefers-reduced-motion: no-preference) {
+    html {
+      overflow-anchor: none;
+    }
+
     main {
-      min-block-size: 200dvh;
+      min-block-size: 460dvh;
     }
 
     .scene-frame {
@@ -82,33 +125,104 @@ body {
       inset-block-start: 0;
     }
 
+    .artwork {
+      transform-box: view-box;
+      transform-origin: 50% 28%;
+      animation: pass-by auto ease-in both;
+      animation-timeline: scroll(root block);
+      animation-range: 0% var(--pass-end);
+    }
+
+    .mountains .artwork {
+      transform-origin: 50% 7%;
+      animation-name: approach;
+      animation-range: 0% 100%;
+    }
+
     .flock {
       transform-box: view-box;
-      animation: cross-sky auto linear both;
+      offset-anchor: 0 0;
+      offset-path: path("M -1360 72 C -1160 72 -1000 94 -790 94 S -438 70 -220 70 S 140 90 350 90 S 560 76 700 76");
+      offset-rotate: 0deg;
+      animation: travel auto linear both;
       animation-timeline: scroll(root block);
+      animation-range: 0% 88%;
+    }
+
+    .flock use {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: wingbeat auto ease-in-out 8 both;
+      animation-timeline: scroll(root block);
+      animation-range: 5% 85%;
+    }
+
+    .flock use:nth-child(even) {
+      animation-iteration-count: 11;
+    }
+
+    .monkey {
+      transform-box: view-box;
+      offset-anchor: 0 0;
+      offset-path: var(--jump);
+      offset-rotate: 0deg;
+      animation: travel auto cubic-bezier(.42, .08, .72, .84) both;
+      animation-timeline: scroll(root block);
+      animation-range: var(--jump-start) var(--jump-end);
     }
 
     @supports (inset-back: 1px) {
       .plane {
         animation: lift auto linear both;
         animation-timeline: scroll(root block);
+        animation-range: 0% var(--pass-end, 100%);
       }
     }
   }
 }
 
-@keyframes cross-sky {
+@keyframes travel {
+  to {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes wingbeat {
+  30% {
+    scale: 1 0.62;
+    rotate: -4deg;
+  }
+
+  58% {
+    scale: 1 1.16;
+    rotate: 6deg;
+  }
+}
+
+@keyframes pass-by {
   from {
-    transform: translate(-54%, 2%);
+    transform: none;
+  }
+
+  72% {
+    opacity: 1;
   }
 
   to {
-    transform: translate(20%, -2%);
+    transform: translate(var(--exit-x, 0%), var(--exit-y)) scale(var(--exit-scale));
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes approach {
+  to {
+    transform: translateY(-2%) scale(1.22);
   }
 }
 
 @keyframes lift {
   to {
-    inset-back: calc(6px + 1.7 * var(--depth));
+    inset-back: var(--near-depth);
   }
 }
