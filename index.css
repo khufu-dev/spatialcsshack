@@ -21,48 +21,21 @@ main {
   text-align: center;
 }
 
-.pause-cycle {
-  display: none;
-}
-
 @supports (inset-back: 1px) {
   @media (prefers-reduced-motion: no-preference) {
     .exhibits {
       spatial: page;
     }
 
-    .pause-cycle {
-      display: inline-block;
-      margin-block-end: 1rem;
-    }
-
     .card {
-      animation: lift-cycle 9s ease-in-out infinite backwards;
+      /* A small offset keeps the resting card hittable in PICO Browser. */
+      inset-back: 0.1px;
+      transition: inset-back 240ms ease-out;
     }
 
-    .card:nth-child(2) {
-      animation-delay: 3s;
+    .card:active {
+      inset-back: 100px;
     }
-
-    .card:nth-child(3) {
-      animation-delay: 6s;
-    }
-
-    main:has(.pause-cycle input:checked) .card {
-      animation-play-state: paused;
-    }
-  }
-}
-
-@keyframes lift-cycle {
-  0%, 38.333333%, 100% {
-    /* A small offset keeps the resting card hittable in PICO Browser. */
-    inset-back: 0.1px;
-  }
-
-  /* Every 3 seconds the next card starts rising as this one lowers. */
-  5%, 33.333333% {
-    inset-back: 100px;
   }
 }
 
